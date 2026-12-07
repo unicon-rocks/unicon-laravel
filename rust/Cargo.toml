@@ -1,0 +1,36 @@
+[workspace]
+members = ["example"]
+
+[package]
+name = "unicon-laravel"
+description = "Universal icon component for Laravel Rust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Nicolas Hedger <nicolas@hedger.ch>"]
+repository = "https://github.com/unicon-rocks/unicon-laravel"
+homepage = "https://unicon.rocks"
+keywords = ["laravel", "laravel-rust", "icons", "iconify", "svg"]
+categories = ["web-programming", "template-engine"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE"]
+
+[lib]
+name = "unicon"
+
+[dependencies]
+laravel-rust = { version = "0.2", default-features = false, features = ["minijinja"] }
+regex = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }

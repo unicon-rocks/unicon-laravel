@@ -1,0 +1,84 @@
+{% extends "layouts.app" %}
+{% from "components.button" import button %}
+
+{% block content %}
+    <header>
+        <h1>
+            <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/images/logo-dark.svg">
+                <img src="/images/logo-light.svg" alt="Unicon" width="183" height="48">
+            </picture>
+        </h1>
+        <p>Each row shows a piece of a template, and what it renders.</p>
+    </header>
+
+    <section>
+        <h2>Any icon set</h2>
+        <pre>{% raw %}{{ icon("heroicons:clock") }}
+{{ icon("mdi:home") }}
+{{ icon("simple-icons:rust") }}{% endraw %}</pre>
+        <div class="result">
+            {{ icon("heroicons:clock") }}
+            {{ icon("mdi:home") }}
+            {{ icon("simple-icons:rust") }}
+        </div>
+    </section>
+
+    <section>
+        <h2>The default set</h2>
+        <p><code>UNICON_PREFIX=lucide</code> lets you leave out the prefix.</p>
+        <pre>{% raw %}{{ icon("star") }}{% endraw %}</pre>
+        <div class="result">{{ icon("star") }}</div>
+    </section>
+
+    <section>
+        <h2>Classes</h2>
+        <p>They are added to the default class, <code>UNICON_CLASS=icon</code>.</p>
+        <pre>{% raw %}{{ icon("heart", class="small") }}
+{{ icon("heart", class="large red") }}{% endraw %}</pre>
+        <div class="result">
+            {{ icon("heart", class="small") }}
+            {{ icon("heart", class="large red") }}
+        </div>
+    </section>
+
+    <section>
+        <h2>Other attributes</h2>
+        <pre>{% raw %}{{ icon("loader-circle", {"aria-label": "Loading"}, role="img", class="spin") }}{% endraw %}</pre>
+        <div class="result">{{ icon("loader-circle", {"aria-label": "Loading"}, role="img", class="spin") }}</div>
+    </section>
+
+    <section>
+        <h2>Names from data</h2>
+        <p><code>icons:preload</code> can't find these, so they download when the page first renders.</p>
+        <pre>{% raw %}{% for item in forecast %}
+    {{ icon(item.icon) }} {{ item.day }}
+{% endfor %}{% endraw %}</pre>
+        <div class="result">
+            {% for item in forecast %}
+                <span class="day">{{ icon(item.icon, {"aria-hidden": "true"}) }} {{ item.day }}</span>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section>
+        <h2>Inside a component</h2>
+        <pre>{% raw %}{{ button("Save", "save") }}
+{{ button("Delete", "trash-2", attrs={"class": "danger"}) }}{% endraw %}</pre>
+        <div class="result">
+            {{ button("Save", "save") }}
+            {{ button("Delete", "trash-2", attrs={"class": "danger"}) }}
+        </div>
+    </section>
+
+    <section>
+        <h2>From a handler</h2>
+        <p>The default class only applies to icons that templates render.</p>
+        <pre>view("home", data).with_html("crab", icon("noto:crab").await?)</pre>
+        <div class="result handler">{{ crab }}</div>
+    </section>
+
+    <footer>
+        <a href="/unknown">See the error for an unknown icon {{ icon("arrow-right", {"aria-hidden": "true"}) }}</a>
+    </footer>
+{% endblock %}

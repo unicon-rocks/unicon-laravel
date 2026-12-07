@@ -3,7 +3,9 @@ name: Integrate
 on:
   push:
     branches: ["main"]
+    paths-ignore: ["rust/**", "art/**", ".github/workflows/integrate-rust.yaml"]
   pull_request:
+    paths-ignore: ["rust/**", "art/**", ".github/workflows/integrate-rust.yaml"]
   workflow_dispatch:
 
 jobs:

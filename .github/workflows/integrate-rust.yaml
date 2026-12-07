@@ -1,0 +1,36 @@
+name: Integrate Rust
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["rust/**", ".github/workflows/integrate-rust.yaml"]
+  pull_request:
+    paths: ["rust/**", ".github/workflows/integrate-rust.yaml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup default stable
+      - name: Check formatting
+        run: cargo fmt --all --check
+      - name: Lint
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Execute tests
+        run: cargo test --workspace
+      - name: Build documentation
+        run: cargo doc --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings

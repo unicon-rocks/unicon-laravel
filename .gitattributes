@@ -9,3 +9,5 @@
 /.gitignore         export-ignore
 /composer.lock      export-ignore
 /phpunit.xml        export-ignore
+/art/               export-ignore
+/rust/              export-ignore

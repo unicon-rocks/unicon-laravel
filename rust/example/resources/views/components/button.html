@@ -1,0 +1,6 @@
+{% macro button(label, icon_name, attrs={}) -%}
+    <button {{ attributes(attrs).merge(type="button", class="button") }}>
+        {{ icon(icon_name, {"aria-hidden": "true"}) }}
+        {{ label }}
+    </button>
+{%- endmacro %}

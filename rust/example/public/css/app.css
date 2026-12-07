@@ -1,0 +1,160 @@
+:root {
+    color-scheme: light dark;
+    --text: light-dark(#111, #fff);
+    --muted: light-dark(#666, #a3a3a3);
+    --line: light-dark(#e5e5e5, #333);
+    --code: light-dark(#f5f5f5, #1f1f1f);
+    --accent: light-dark(#c42a6c, #f27bac);
+    --danger: light-dark(#c62828, #ff8a80);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: light-dark(#fff, #111);
+    color: var(--text);
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+}
+
+h1 {
+    margin: 0 0 1rem;
+    line-height: 0;
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+p {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+}
+
+section {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+section > h2,
+section > p {
+    grid-column: 1 / -1;
+}
+
+header {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+footer {
+    padding-top: 1.5rem;
+}
+
+pre {
+    margin: 0.75rem 0 0;
+    padding: 0.875rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--code);
+    font-size: 0.875rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--accent);
+}
+
+.result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+.result > .icon {
+    font-size: 1.5rem;
+}
+
+.day {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.handler svg {
+    font-size: 3rem;
+}
+
+.icon {
+    flex-shrink: 0;
+    width: 1.25em;
+    height: 1.25em;
+}
+
+.icon.small {
+    width: 1em;
+    height: 1em;
+}
+
+.icon.large {
+    width: 2em;
+    height: 2em;
+}
+
+.icon.red {
+    color: var(--danger);
+}
+
+.icon.spin {
+    animation: spin 1s linear infinite;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+}
+
+.button.danger {
+    color: var(--danger);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icon.spin {
+        animation: none;
+    }
+}
+
+@media (max-width: 40rem) {
+    section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

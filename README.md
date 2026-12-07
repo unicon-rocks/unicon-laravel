@@ -1,4 +1,11 @@
-[![](docs/og.svg)](https://unicon.rocks)
+<p align="center">
+  <a href="https://unicon.rocks">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="art/logo-dark.svg">
+      <img src="art/logo-light.svg" alt="Unicon" width="320">
+    </picture>
+  </a>
+</p>
 
 ![GitHub License](https://img.shields.io/github/license/unicon-rocks/unicon-laravel)
 ![GitHub Tag](https://img.shields.io/github/v/tag/unicon-rocks/unicon-laravel?label=version)
