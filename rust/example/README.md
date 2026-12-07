@@ -26,7 +26,7 @@ The example builds from the workspace, so set the application's root directory t
 
 | Setting | Value |
 | --- | --- |
-| Build commands | `cargo build --release --locked -p unicon-example`<br>`APP_BASE_PATH=example UNICON_PREFIX=lucide target/release/unicon-example icons:preload` |
+| Build commands | `cargo build --release --locked -p unicon-example`<br>`APP_BASE_PATH=example UNICON_PREFIX=lucide cargo run --release --locked -p unicon-example -- icons:preload` |
 | Start command | `unicon-example` |
 | Environment variables | `APP_NAME="Unicon example"`<br>`APP_URL`, set to the address of the environment<br>`APP_BASE_PATH=example`<br>`UNICON_PREFIX=lucide`<br>`UNICON_CLASS=icon` |
 
