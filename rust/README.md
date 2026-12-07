@@ -1,4 +1,4 @@
-<p align="center">
+<p>
   <a href="https://unicon.rocks">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/unicon-rocks/unicon-laravel/main/art/logo-dark.svg">

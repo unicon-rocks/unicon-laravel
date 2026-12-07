@@ -14,10 +14,12 @@
 
     <section>
         <h2>Any icon set</h2>
-        <pre>{% raw %}{{ icon("heroicons:clock") }}
+        <pre>{% raw %}{{ icon("logos:laravel") }}
+{{ icon("heroicons:clock") }}
 {{ icon("mdi:home") }}
 {{ icon("simple-icons:rust") }}{% endraw %}</pre>
         <div class="result">
+            {{ icon("logos:laravel") }}
             {{ icon("heroicons:clock") }}
             {{ icon("mdi:home") }}
             {{ icon("simple-icons:rust") }}
@@ -79,6 +81,6 @@
     </section>
 
     <footer>
-        <a href="/unknown">See the error for an unknown icon {{ icon("arrow-right", {"aria-hidden": "true"}) }}</a>
+        <a href="/unknown">See what happens with an unknown icon {{ icon("arrow-right", {"aria-hidden": "true"}) }}</a>
     </footer>
 {% endblock %}

@@ -20,6 +20,20 @@ cargo run
 
 To download the icons before the first visit, run `cargo run -- icons:preload`. Icons are cached in `storage/app/private/icons`.
 
+## Deploying to Laravel Cloud
+
+The example builds from the workspace, so set the application's root directory to `rust`, with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Build commands | `cargo build --release --locked -p unicon-example`<br>`APP_BASE_PATH=example UNICON_PREFIX=lucide target/release/unicon-example icons:preload` |
+| Start command | `unicon-example` |
+| Environment variables | `APP_NAME="Unicon example"`<br>`APP_URL`, set to the address of the environment<br>`APP_BASE_PATH=example`<br>`UNICON_PREFIX=lucide`<br>`UNICON_CLASS=icon` |
+
+In production, Laravel only answers requests for the host in `APP_URL`. The example needs no deploy commands, and no database.
+
+## Files
+
 | File | Shows |
 | --- | --- |
 | `src/app.rs` | Registering `IconServiceProvider` |

@@ -1,5 +1,4 @@
 /target
-Cargo.lock
 
 # A fixture: `icons:preload` skips `node_modules`.
 !/tests/fixtures/app/node_modules

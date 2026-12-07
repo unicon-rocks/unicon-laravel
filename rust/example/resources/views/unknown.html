@@ -1,5 +1,7 @@
 {% extends "layouts.app" %}
 
 {% block content %}
-    <p>There is no such icon: {{ icon("lucide:this-icon-does-not-exist") }}</p>
+    <p>This icon doesn't exist: {{ icon("lucide:this-icon-does-not-exist") }}</p>
+    <p>You see this page because the application runs in production, where unknown icons render nothing. Elsewhere, they are errors.</p>
+    <p><a href="/">Back to the examples</a></p>
 {% endblock %}
