@@ -1,0 +1,77 @@
+---
+title: Configuration reference
+description: Unicon configuration reference
+icon: settings
+sidebar:
+  label: Configuration
+---
+
+<ResponseField name="defaults" type="map">
+    This section contains the default rendering options for the icons.
+    <Expandable title="defaults" defaultOpen={true}>
+        <ResponseField name="class" type="string">
+            The default class names to apply to all rendered icons.
+        </ResponseField>
+        <ResponseField name="prefix" type="string">
+            The default prefix for all icons.
+
+            For example, if you set the prefix to `heroicons`, you can render icons from the `heroicons` icon set
+            using the following syntax:
+
+            ```diff
+            + <x-icon name="clock" />
+            - <x-icon name="heroicons:clock" />
+            ```
+        </ResponseField>
+    </Expandable>
+</ResponseField>
+<ResponseField name="cache" type="map">
+    This section contains the configuration options for the icon cache.
+    <Expandable title="cache" defaultOpen={true}>
+        <ResponseField name="disk" type="map">
+        This section contains the configuration options for the icon cache disk.
+        <Expandable title="disk" defaultOpen={true}>
+            <ResponseField name="driver" type="string" default="local">
+                This value is the name of the disk to use for caching icons.
+            </ResponseField>
+            <ResponseField name="path" type="string" default="icons">
+                This value is the path (relative to the disk root) where the icons will be stored.
+            </ResponseField>
+        </Expandable>
+        </ResponseField>
+    </Expandable>
+</ResponseField>
+<ResponseField name="name" type="string" default="icon">
+    This value is the name that will be used to register the Blade component and directive.
+
+    - Blade component: `<x-{name}>`
+    - Blade directive: `@{name}`
+</ResponseField>
+<ResponseField name="iconify" type="map">
+   This section contains the configuration options for the Iconify API.
+   <Expandable title="iconify" defaultOpen={true}>
+       <ResponseField name="url" type="string" default="https://api.iconify.design">
+           The value is the base URL of the Iconify API.
+       </ResponseField>
+       <ResponseField name="timeout" type="integer" default="5">
+           This value is the timeout in seconds for the Iconify API requests.
+
+           If the request times out, the component won't be rendered.
+       </ResponseField>
+       <ResponseField name="request_options" type="map" default="['timeout' => 5]">
+            This value is a map of http request options to be passed to the underlying Guzzle client
+            for all requests to the Iconify API.
+
+            For example, you can set the `timeout` option to set a custom timeout.
+
+            ```php
+            'request_options' => [
+                'timeout' => 10,
+            ],
+            ```
+
+            See the Guzzle documentation about the [request options](https://docs.guzzlephp.org/en/stable/request-options.html)
+            for more information.
+       </ResponseField>
+   </Expandable>
+</ResponseField>

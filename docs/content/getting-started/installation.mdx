@@ -1,0 +1,48 @@
+---
+title: Installation
+description: Install Unicon in your Laravel PHP project
+icon: download
+---
+
+Unicon is a [Laravel PHP][Laravel] package distributed on [Packagist] via [Composer].
+
+<Steps>
+  <Step title="Install Unicon" icon="download">
+    Run the following command to install the package in your project.
+
+    ```bash
+    composer require unicon-rocks/unicon-laravel
+    ```
+  </Step>
+  <Step title="Publish the configuration file (optional)" icon="settings">
+    Publish the configuration file to your application.
+
+    ```bash
+    php artisan vendor:publish --tag=unicon-config
+    ```
+
+    Check the [configuration reference](/config-reference)
+    for more details.
+  </Step>
+  <Step title="Render an icon" icon="code">
+    Find an icon on [Iconify](https://icon-sets.iconify.design), and pass its name to the Blade component.
+
+    ```html
+    <x-icon name="heroicons:clock" />
+    ```
+
+    Style it with the `class` attribute, like any other element.
+
+    ```html
+    <x-icon name="heroicons:clock" class="w-6 h-6 text-pink-500" />
+    ```
+
+    Unicon downloads the icon the first time it's rendered, then serves it from the cache.
+
+    See the [Blade component](/components/blade-component) for more details.
+  </Step>
+</Steps>
+
+[Laravel]: https://laravel.com
+[Packagist]: https://packagist.org
+[Composer]: https://getcomposer.org

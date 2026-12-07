@@ -1,0 +1,43 @@
+---
+title: Template function
+description: Render icons in your templates.
+icon: code
+---
+
+Laravel Rust templates use Jinja syntax rather than Blade, so Unicon provides a function
+instead of a component.
+
+```html
+{{ icon("heroicons:clock") }}
+```
+
+## Styling
+
+Use the `class` argument to set custom class names for the rendered icon.
+
+```html
+{{ icon("heroicons:clock", class="w-6 h-6") }}
+```
+
+:::note
+Class names will be merged with the default class names declared in the configuration (if any).
+:::
+
+## Custom attributes
+
+Any other arguments will be passed down to the rendered icon as attributes.
+
+```html
+{{ icon("heroicons:clock", width=24, role="img") }}
+```
+
+Put attributes whose names contain a dash in a map, before the other arguments.
+
+```html
+{{ icon("heroicons:clock", {"data-slot": "icon"}, class="w-6 h-6") }}
+```
+
+## Unknown icons
+
+Rendering an icon that can't be found is an error that points to the template, unless the
+application is in production, in which case nothing will be rendered.

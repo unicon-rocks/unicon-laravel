@@ -1,0 +1,43 @@
+---
+title: Helper function
+description: Retrieve icons from your Rust code.
+icon: square-function
+---
+
+Unicon provides a helper function that you can use to retrieve icons
+from Iconify while taking advantage of the caching strategy.
+
+```rust
+let svg = unicon::icon("heroicons:clock").await?;
+```
+
+Use `with_html` to pass the icon to a view without escaping it.
+
+```rust
+use laravel::view::{View, view};
+use unicon::icon;
+
+pub async fn show() -> laravel::Result<View> {
+    Ok(view("clock", ()).with_html("clock", icon("heroicons:clock").await?))
+}
+```
+
+:::note
+The default class names only apply to icons rendered with the [template function](/rust/template-function).
+:::
+
+## Handling unknown icons
+
+The helper returns an `UnknownIcon` error when an icon can't be found. To handle missing icons
+yourself, inject `IconRenderer`, whose `render` method returns an `Option`.
+
+```rust
+use laravel::container::Inject;
+use unicon::IconRenderer;
+
+pub async fn show(icons: Inject<IconRenderer>) -> laravel::Result<String> {
+    let svg = icons.render("heroicons:clock").await?;
+
+    Ok(svg.map_or_else(|| "No icon".to_owned(), |svg| svg.into_string()))
+}
+```

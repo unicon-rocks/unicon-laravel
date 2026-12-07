@@ -1,0 +1,30 @@
+---
+title: Blade component
+description: Render icons with the Unicon Blade component.
+icon: code
+---
+
+```html
+<x-icon name="heroicons:clock" />
+```
+
+
+## Styling
+
+Use the special `class` attribute to set custom class names for the rendered icon.
+
+```html
+<x-icon name="heroicons:clock" class="w-6 h-6" />
+```
+
+:::note
+Class names will be merged with the default class names declared in the configuration (if any).
+:::
+
+## Custom attributes
+
+Any custom attributes will be passed down to the rendered icon.
+
+```html
+<x-icon name="heroicons:clock" data-slot="icon" />
+```

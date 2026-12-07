@@ -1,0 +1,52 @@
+---
+title: Configuration reference
+description: Unicon configuration reference for Laravel Rust
+icon: settings
+sidebar:
+  label: Configuration
+---
+
+Set these variables in your `.env` file.
+
+<ResponseField name="UNICON_CLASS" type="string">
+    The default class names to apply to all icons rendered in templates.
+</ResponseField>
+<ResponseField name="UNICON_PREFIX" type="string">
+    The default prefix for all icons.
+
+    For example, if you set the prefix to `heroicons`, you can render icons from the `heroicons` icon set
+    using the following syntax:
+
+    ```diff
+    + {{ icon("clock") }}
+    - {{ icon("heroicons:clock") }}
+    ```
+</ResponseField>
+<ResponseField name="UNICON_NAME" type="string" default="icon">
+    The name of the template function.
+</ResponseField>
+<ResponseField name="UNICON_CACHE_DISK" type="string" default="local">
+    The name of the storage disk to use for caching icons.
+</ResponseField>
+<ResponseField name="UNICON_CACHE_PATH" type="string" default="icons">
+    The path (relative to the disk root) where the icons will be stored.
+</ResponseField>
+<ResponseField name="UNICON_ICONIFY_URL" type="string" default="https://api.iconify.design">
+    The base URL of the Iconify API.
+</ResponseField>
+<ResponseField name="UNICON_ICONIFY_TIMEOUT" type="integer" default="5">
+    The timeout in seconds for the Iconify API requests.
+</ResponseField>
+
+## Configuring Unicon in Rust
+
+You can also change the settings in `src/app.rs`. They take precedence over the environment.
+
+```rust
+use unicon::IconConfig;
+
+Application::configure()
+    .with_config(|config, _| {
+        config.section_mut::<IconConfig>().prefix = Some("heroicons".to_owned());
+    })
+```

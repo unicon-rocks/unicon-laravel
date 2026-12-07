@@ -1,0 +1,61 @@
+---
+title: Installation
+description: Install Unicon in your Laravel Rust project
+icon: download
+---
+
+Unicon is also available for [Laravel Rust], as a crate distributed on [crates.io].
+
+:::note
+Laravel Rust is in beta, so this package may change with it.
+:::
+
+<Steps>
+  <Step title="Install Unicon" icon="download">
+    Run the following command to add the crate to your project.
+
+    ```bash
+    cargo add unicon-laravel
+    ```
+  </Step>
+  <Step title="Register the service provider" icon="plug">
+    Add the service provider to your application in `src/app.rs`.
+
+    ```rust
+    Application::configure()
+        .with_providers(|providers| {
+            providers.add(unicon::IconServiceProvider);
+        })
+    ```
+  </Step>
+  <Step title="Configure Unicon (optional)" icon="settings">
+    Unicon reads its settings from your `.env` file.
+
+    Check the [configuration reference](/rust/config-reference)
+    for more details.
+  </Step>
+  <Step title="Render an icon" icon="code">
+    Find an icon on [Iconify](https://icon-sets.iconify.design), and pass its name to the `icon` function in a template.
+
+    ```html
+    {{ icon("heroicons:clock") }}
+    ```
+
+    Style it with the `class` argument.
+
+    ```html
+    {{ icon("heroicons:clock", class="w-6 h-6 text-pink-500") }}
+    ```
+
+    Unicon downloads the icon the first time it's rendered, then serves it from the cache.
+
+    See the [template function](/rust/template-function) for more details.
+  </Step>
+</Steps>
+
+<Card title="Example application" icon="github" href="https://github.com/unicon-rocks/unicon-laravel/tree/main/rust/example">
+    See each feature at work in a small Laravel Rust application.
+</Card>
+
+[Laravel Rust]: https://laravel.com/rust
+[crates.io]: https://crates.io

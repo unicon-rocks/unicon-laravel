@@ -1,0 +1,30 @@
+---
+title: Preload command
+description: Preload all icons on deployment
+icon: terminal
+sidebar:
+  label: Preload
+---
+
+Unicon provides the `icons:preload` command to preload all icons on deployment.
+
+```bash
+laravel icons:preload
+```
+
+Without it, a page waits for its icons to download the first time it renders them.
+
+## Caveats
+
+This command searches all the `.html` files in your application (excluding `node_modules`,
+`target` and hidden directories). Only icons that are statically defined will be detected.
+
+| Will be found ✅ | Will not be found ❌ |
+| ------------- | ----------------- |
+| `icon("noto:unicorn")` | `icon(name)` |
+| `icon("heroicons:clock", class="w-6")` | `icon("heroicons:" ~ name)` |
+
+:::tip
+Icons whose name is dynamically defined will be fetched the very first time they are
+rendered, and subsequent renders will be cached all the same.
+:::
