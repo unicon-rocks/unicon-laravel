@@ -6,7 +6,9 @@
         <title>{{ app_name }}</title>
         <link rel="icon" type="image/svg+xml" href="/images/mark-light.svg" media="(prefers-color-scheme: light)">
         <link rel="icon" type="image/svg+xml" href="/images/mark-dark.svg" media="(prefers-color-scheme: dark)">
-        <link rel="stylesheet" href="/css/app.css">
+        {# Laravel Cloud lets browsers cache these for a year: change the version along with the files. #}
+        <link rel="stylesheet" href="/css/app.css?v=2">
+        <script src="/js/theme.js?v=1"></script>
     </head>
     <body>
         <main>{% block content %}{% endblock %}</main>

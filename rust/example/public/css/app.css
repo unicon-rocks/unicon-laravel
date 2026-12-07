@@ -1,5 +1,14 @@
 :root {
     color-scheme: light dark;
+
+    &[data-theme="light"] {
+        color-scheme: light;
+    }
+
+    &[data-theme="dark"] {
+        color-scheme: dark;
+    }
+
     --text: light-dark(#111, #fff);
     --muted: light-dark(#666, #a3a3a3);
     --line: light-dark(#e5e5e5, #333);
@@ -54,6 +63,7 @@ section > p {
 }
 
 header {
+    position: relative;
     padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--line);
 }
@@ -123,6 +133,30 @@ a {
 
 .icon.spin {
     animation: spin 1s linear infinite;
+}
+
+header > .theme-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    padding: 0.625rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Without JavaScript, the page follows the system's theme. */
+:root:not([data-theme]) .theme-toggle,
+[data-theme="light"] .theme-toggle .icon:last-child,
+[data-theme="dark"] .theme-toggle .icon:first-child {
+    display: none;
 }
 
 .button {

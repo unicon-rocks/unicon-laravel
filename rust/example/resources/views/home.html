@@ -3,12 +3,8 @@
 
 {% block content %}
     <header>
-        <h1>
-            <picture>
-                <source media="(prefers-color-scheme: dark)" srcset="/images/logo-dark.svg">
-                <img src="/images/logo-light.svg" alt="Unicon" width="183" height="48">
-            </picture>
-        </h1>
+        <h1>{% include "partials.logo" %}</h1>
+        {% include "partials.theme-toggle" %}
         <p>Each row shows a piece of a template, and what it renders.</p>
         <nav class="result" aria-label="Unicon">
             <a href="https://unicon.rocks/rust/installation">{{ icon("book-open", {"aria-hidden": "true"}) }} Documentation</a>
@@ -75,6 +71,16 @@
             {{ button("Save", "save") }}
             {{ button("Delete", "trash-2", attrs={"class": "danger"}) }}
         </div>
+    </section>
+
+    <section>
+        <h2>That button in the corner</h2>
+        <p>Yes, it's Unicon too. This one also works.</p>
+        <pre>{% raw %}&lt;button class="theme-toggle"&gt;
+    {{ icon("moon") }}
+    {{ icon("sun") }}
+&lt;/button&gt;{% endraw %}</pre>
+        <div class="result">{% include "partials.theme-toggle" %}</div>
     </section>
 
     <section>
