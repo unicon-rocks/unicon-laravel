@@ -1,4 +1,5 @@
 import { defineConfig } from "blume";
+import { fathom } from "blume/analytics";
 
 export default defineConfig({
   title: "Unicon",
@@ -32,7 +33,8 @@ export default defineConfig({
   seo: {
     og: { image: "/og.png" },
   },
-  // Ratings are only sent to an analytics provider, and the site has none.
+  analytics: [fathom({ site: "PFPWJAUV" })],
+  // Fathom only counts event names, so it can't tell good ratings from bad ones.
   feedback: false,
   redirects: [
     // The home page was at /introduction on the previous site.
