@@ -91,14 +91,14 @@ class IconsPreloadCommand extends Command
         $componentName = Str::snake(config('unicon.name', 'icon'));
 
         $hasMatches = preg_match_all(
-            pattern: '/<x-' . $componentName . '\s+name\s*=\s*(["\'])(?<name>[\s\S]*?)\1/m',
+            pattern: '/<x-' . preg_quote($componentName, '/') . '(?=\s)(?:[^>"\']|"[^"]*"|\'[^\']*\')*?\sname\s*=\s*(["\'])(?<name>[^"\'{}$]+)\1/',
             subject: $contents,
             matches: $matches,
             flags: PREG_SET_ORDER,
         );
 
         if (!$hasMatches) {
-            return [];
+            return collect();
         }
 
         return collect($matches)->map(fn($match) => $match['name']);
